@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English LET Reviewer: Seminar 1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap');
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #f0ebd8; /* Warm light beige background */
+            color: #1d3557; /* Deep navy text */
+        }
+        
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .card {
+            background-color: #ffffff;
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border: 4px solid #457b9d;
+        }
+        
+        .option-btn {
+            transition: all 0.2s ease;
+            border: 2px solid #a8dadc;
+            background-color: #f1faee;
+            color: #1d3557;
+            border-radius: 1rem;
+        }
+        
+        .option-btn:hover:not(:disabled) {
+            border-color: #e63946;
+            background-color: #fff0f1;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        
+        .option-btn.selected {
+            border-color: #e63946;
+            background-color: #fff0f1;
+        }
+
+        .option-btn.correct {
+            border-color: #2a9d8f;
+            background-color: #e9f5f3;
+            color: #1a635a;
+            font-weight: 600;
+        }
+
+        .option-btn.incorrect {
+            border-color: #e63946;
+            background-color: #fdf0f1;
+            color: #90232c;
+            opacity: 0.7;
+        }
+
+        .header-bg {
+            background: linear-gradient(135deg, #1d3557 0%, #457b9d 100%);
+            border-bottom: 8px solid #e63946;
+        }
+        
+        .progress-bar-fill {
+            transition: width 0.4s ease-in-out;
+            background-color: #e63946;
+        }
+        
+        .primary-btn {
+            background-color: #e63946;
+            color: white;
+            border-radius: 9999px; /* Pill shape */
+            transition: all 0.2s;
+        }
+        .primary-btn:hover {
+            background-color: #c1121f;
+            transform: scale(1.05);
+        }
+
+        /* Custom Scrollbar for inner content fitting 100% screen */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #a8dadc;
+            border-radius: 20px;
+            border: 2px solid #ffffff; 
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background-color: #457b9d;
+        }
+
+        /* Smooth layout transitions for the sideways slide effect */
+        .layout-transition {
+            transition: max-width 0.7s cubic-bezier(0.4, 0, 0.2, 1), gap 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .col-transition {
+            transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<!-- min-h-screen for mobile, h-screen for laptops to enforce 100% fitting -->
+<body class="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col items-center py-4 lg:py-6 px-4 sm:px-6 lg:px-8">
+
+    <header class="w-full max-w-5xl header-bg text-white rounded-3xl p-8 md:p-10 mb-8 shadow-2xl text-center relative overflow-hidden flex-shrink-0">
+        <div class="absolute -top-10 -left-10 w-40 h-40 bg-white opacity-10 rounded-full"></div>
+        <div class="absolute -bottom-10 -right-10 w-60 h-60 bg-white opacity-5 rounded-full"></div>
+        
+        <div class="relative z-10">
+            <span class="uppercase tracking-widest text-sm font-semibold text-red-200 mb-2 block">Licensure Examination for Teachers</span>
+            <h1 class="text-3xl md:text-5xl font-bold mb-3 tracking-tight">Seminar 1</h1>
+            <h2 class="text-xl md:text-2xl font-semibold opacity-95">Proficiency & Enhancement in General Education</h2>
+            <div class="mt-4 inline-block bg-white/20 px-6 py-2 rounded-full border border-white/30 backdrop-blur-sm">
+                <p class="text-lg font-bold tracking-wide">ENGLISH</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="w-full flex flex-col flex-1 min-h-0 relative items-center justify-center">
+        
+        <!-- Dashboard/Start Screen -->
+        <div id="dashboard" class="card p-10 md:p-16 text-center max-w-4xl w-full">
+            <h3 class="text-3xl font-bold mb-6 font-heading">Ready to test your knowledge?</h3>
+            <p class="text-lg text-gray-700 mb-10 max-w-2xl mx-auto leading-relaxed">
+                This interactive reviewer covers topics like Purposive Communication, Reading Techniques, Grammar, Linguistics, and Literary Criticism.
+            </p>
+            
+            <div class="flex justify-center gap-4">
+                <button id="start-btn" onclick="startQuiz()" class="primary-btn font-bold py-4 px-10 text-lg shadow-lg">
+                    Start Interactive Review
+                </button>
+            </div>
+        </div>
+
+        <!-- Quiz Container: Takes full height of main, flex column for precise layout fitting -->
+        <div id="quiz-container" class="hidden flex-col w-full h-full min-h-0 max-h-full">
+            
+            <!-- Top Bar: Progress and Navigator Toggle -->
+            <div class="flex-shrink-0 mb-4 flex items-center justify-between bg-white p-3 md:p-4 rounded-xl shadow-sm border border-gray-200 w-full max-w-7xl mx-auto">
+                <div class="flex items-center gap-2 md:gap-3 w-[45%] md:w-1/3">
+                    <button onclick="goHome()" class="text-[#457b9d] hover:text-[#1d3557] hover:bg-gray-100 p-1.5 rounded-full transition-colors focus:outline-none" title="Go Home">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                    </button>
+                    <span id="question-counter" class="text-xs md:text-sm font-bold text-gray-500 uppercase tracking-wider whitespace-nowrap">Question 1 of 30</span>
+                    <button id="toggle-nav-btn" onclick="toggleNavigator()" class="text-[#457b9d] hover:text-[#1d3557] hover:bg-gray-100 p-1.5 rounded-full transition-colors focus:outline-none" title="Show/Hide Question Navigator">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                    </button>
+                </div>
+                <div class="w-1/2 h-3 bg-gray-200 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full progress-bar-fill" style="width: 3.33%;"></div>
+                </div>
+            </div>
+
+            <!-- Question Navigator (Hidden by default) -->
+            <div id="question-navigator" class="hidden flex-shrink-0 flex-wrap gap-2 mb-4 justify-center w-full max-w-4xl mx-auto bg-white p-4 rounded-xl shadow-sm border border-gray-200 overflow-y-auto max-h-32 custom-scrollbar">
+                <!-- Navigator buttons will be generated by JS -->
+            </div>
+
+            <!-- Layout Wrapper: Handles the center-to-side animation -->
+            <!-- Initializes as max-w-3xl (centered) and expands to max-w-7xl (side-by-side) -->
+            <div id="two-col-layout" class="flex flex-col lg:flex-row justify-center items-center lg:items-stretch w-full max-w-3xl mx-auto layout-transition flex-1 min-h-0 pb-2">
+                
+                <!-- Left Column: Question Card -->
+                <div id="question-col" class="w-full lg:w-full col-transition flex-shrink-0 h-full flex flex-col justify-center">
+                    <div class="card p-6 md:p-8 relative h-full flex flex-col shadow-lg border-[#457b9d]">
+                        <!-- Decorative accent line -->
+                        <div class="absolute top-0 left-0 w-full h-2 bg-[#457b9d] rounded-t-xl"></div>
+                        
+                        <!-- Internal scroll container for large text preventing layout breaking -->
+                        <div class="flex-1 overflow-y-auto custom-scrollbar pr-2 flex flex-col">
+                            <!-- Topic Tag -->
+                            <div class="mb-5 flex-shrink-0 flex items-center pt-2">
+                                <span class="bg-[#1d3557] text-white text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider shadow-sm flex items-center gap-2">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path></svg>
+                                    <span id="topic-tag">Topic</span>
+                                </span>
+                            </div>
+                            
+                            <h2 id="question-text" class="flex-shrink-0 text-lg md:text-xl lg:text-2xl font-heading font-bold text-[#1d3557] mb-6 leading-snug whitespace-pre-line">
+                                Question text will appear here.
+                            </h2>
+                            
+                            <!-- Options Container -->
+                            <div id="options-container" class="flex flex-col gap-3 pb-2 mt-auto">
+                                <!-- Buttons will be generated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Rationale Section -->
+                <div id="rationale-col" class="w-full max-h-0 lg:max-w-0 opacity-0 overflow-hidden col-transition flex-shrink-0 h-full flex flex-col justify-center">
+                    <div id="rationale-container" class="card h-full p-6 md:p-8 border-l-8 relative flex flex-col">
+                         <!-- Icon background -->
+                         <div id="rationale-bg-icon" class="absolute top-4 right-4 opacity-10 pointer-events-none"></div>
+                        
+                         <!-- Internal scroll container -->
+                         <div class="flex-1 overflow-y-auto custom-scrollbar pr-2 flex flex-col justify-center pt-2">
+                            <h4 id="rationale-title" class="flex-shrink-0 font-bold font-heading text-xl md:text-2xl mb-4 flex items-center gap-2 relative z-10">
+                                <!-- Title inserted by JS -->
+                            </h4>
+                            
+                            <div class="relative z-10 bg-white/60 p-5 rounded-xl border border-gray-100 shadow-inner">
+                                <p id="rationale-text" class="text-[#1d3557] text-base md:text-lg leading-relaxed font-medium"></p>
+                            </div>
+                         </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Navigation Bar (Always visible) -->
+            <div class="flex-shrink-0 flex justify-between items-center mt-4 bg-white p-3 md:p-4 rounded-xl shadow-sm border border-gray-200 w-full max-w-7xl mx-auto">
+                <button id="prev-btn" onclick="prevQuestion()" class="hidden flex items-center gap-2 text-[#457b9d] hover:text-[#1d3557] font-bold px-3 py-2 rounded-full hover:bg-gray-100 transition border-2 border-transparent hover:border-gray-200">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                    <span class="hidden sm:inline">Prev</span>
+                </button>
+                <div class="flex-grow"></div>
+                <button id="next-btn" onclick="nextQuestion()" class="hidden primary-btn font-bold py-2 md:py-2.5 px-4 md:px-6 shadow-md flex items-center gap-2 text-sm md:text-base">
+                    <span id="next-btn-text">Next</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </button>
+                <button id="finish-btn" onclick="showResults()" class="hidden bg-[#2a9d8f] hover:bg-[#1a635a] text-white font-bold py-2 md:py-2.5 px-4 md:px-6 rounded-full shadow-md transition flex items-center gap-2 text-sm md:text-base">
+                    Finish Review
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="hidden card p-8 md:p-12 text-center border-t-8 border-t-[#2a9d8f] max-w-3xl w-full">
+            <h2 class="text-3xl md:text-4xl font-heading font-bold mb-6 text-[#1d3557]">Review Complete!</h2>
+            
+            <div class="relative inline-block mb-8">
+                <svg class="w-40 h-40 md:w-48 md:h-48 transform -rotate-90" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="#f1faee" stroke-width="10"></circle>
+                    <circle id="score-circle" cx="50" cy="50" r="45" fill="none" stroke="#2a9d8f" stroke-width="10" stroke-dasharray="283" stroke-dashoffset="283" class="transition-all duration-1000 ease-out"></circle>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                    <p class="text-3xl md:text-4xl font-bold font-heading text-[#1d3557]" id="final-score">0/30</p>
+                </div>
+            </div>
+            
+            <p id="result-message" class="text-xl md:text-2xl font-bold text-[#457b9d] mb-10"></p>
+            
+            <button onclick="restartQuiz()" class="primary-btn font-bold py-3 px-8 text-lg shadow-lg flex items-center justify-center gap-2 mx-auto">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                Retake Review
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="main-footer" class="mt-auto pt-4 text-[#457b9d] text-xs sm:text-sm font-semibold tracking-wide uppercase flex-shrink-0 pb-2 text-center w-full">
+        Interactive Reviewer • Based on LET Sem 1 Materials
+    </footer>
+
+    <script>
+        const questionsData = [
+            {
+                topic: "Neologism and Reading Techniques",
+                question: "Which statement is WRONG?",
+                options: [
+                    "A. If only I had more time I could relax.",
+                    "B. If only he hadn't told his mother everything.",
+                    "C. Only if you clean up your room, will you find your lost jeans.",
+                    "D. If you dry only your dishes with a towel, will they be spotless."
+                ],
+                answerIndex: 3, 
+                rationales: [
+                    "Incorrect. This sentence is grammatically correct. 'If only' correctly introduces a hypothetical wish.",
+                    "Incorrect. This sentence is grammatically correct. It expresses a past regret.",
+                    "Incorrect. This sentence is correct. 'Only if' correctly introduces a strict condition.",
+                    "Correct! \"only\" is wrongly placed. It modifies 'your dishes', implying you dry the dishes and nothing else. It should be at the beginning of the sentence or clause to modify the condition: 'Only if you dry...'"
+                ]
+            },
+            {
+                topic: "Neologism and Reading Techniques",
+                question: "I sat _______ an army officer in the airplane.",
+                options: [
+                    "A. beside",
+                    "B. besides",
+                    "C. on the side of",
+                    "D. at the side of"
+                ],
+                answerIndex: 0,
+                rationales: [
+                    "Correct! Beside is a preposition meaning \"by the side of.\"",
+                    "Incorrect. 'Besides' is a preposition meaning \"except\" and an adverb meaning \"in addition (to).\" It does not indicate physical proximity.",
+                    "Incorrect. While understandable, it is wordy and less idiomatic than 'beside'.",
+                    "Incorrect. This phrasing is awkward and not the standard preposition for indicating sitting next to someone."
+                ]
+            },
+            {
+                topic: "Grammar / Agreement",
+                question: "Everybody must bring their own lunch. Which statement serves as the CORRECT statement?",
+                options: [
+                    "A. Everybody must bring his or her own lunch.",
+                    "B. Everybody must bring their own lunch.",
+                    "C. Every body must bring their lunch",
+                    "D. Everybody must bring our own lunch"
+                ],
+                answerIndex: 0,
+                rationales: [
+                    "Correct! \"Everyone\" (and everybody) is an indefinite pronoun in the third person singular and should be formally paired with the singular possessive pronouns \"his or her\".",
+                    "Incorrect in strict formal grammar. While commonly used in casual speech, formal writing requires singular pronouns to match 'Everybody'.",
+                    "Incorrect. 'Every body' implies physical bodies, not people, and still uses the plural 'their'.",
+                    "Incorrect. 'Our' is first-person plural and does not agree with the third-person 'Everybody'."
+                ]
+            },
+            {
+                topic: "Grammar / Parallelism",
+                question: "Which part of the sentence needs improvement?\n\nSchools must help learners master basic skills, interpersonal skills and how to live.",
+                options: [
+                    "A. \"help\" must be \"helped\"",
+                    "B. \"master\" should be \"muster\"",
+                    "C. \"master\" should be \"mastered\"",
+                    "D. \"how to live\" must be made parallel to \"basic skills\" and \"interpersonal skills\""
+                ],
+                answerIndex: 3,
+                rationales: [
+                    "Incorrect. 'must' is a modal verb that requires the base form of the verb 'help'.",
+                    "Incorrect. 'muster' means to gather, which changes the intended meaning.",
+                    "Incorrect. After 'help learners', the base form 'master' is grammatically correct (bare infinitive).",
+                    "Correct! In a series of enumeration, items must be parallel in form; \"how to live\" is differently phrased (an infinitive phrase) from the noun phrases \"basic skills\" and \"interpersonal skills.\""
+                ]
+            },
+            {
+                topic: "Grammar / Double Negatives",
+                question: "I can't hardly believe what she said. Is this sentence correct?",
+                options: [
+                    "A. Yes.",
+                    "B. No.",
+                    "C. No, it should be \"I can hardly believe...\"",
+                    "D. No, it should, \"I will hardly believe...\""
+                ],
+                answerIndex: 2,
+                rationales: [
+                    "Incorrect. The sentence contains a grammatical error.",
+                    "Incorrect. While true that it is not correct, option C provides the specific necessary correction.",
+                    "Correct! Avoid double negative- \"Can't hardly\" is a double negative since 'hardly' implies a negative. The proper form is either, \"I can't believe what she said\" or, \"I can hardly believe what she said.\"",
+                    "Incorrect. Changing the tense to 'will' alters the meaning and doesn't directly address the double negative error in the original context."
+                ]
+            },
+            {
+                topic: "Grammar / Number Agreement",
+                question: "Which is the grammatical error in the sentence? Which is the necessary correction?\n\nOne of the reason why he is hardly innovative is his lack of self-confidence.",
+                options: [
+                    "A. \"One of the reason\" - should be \"One of the reasons\"",
+                    "B. \"Why he is\" - should be \"why is he\"",
+                    "C. \"His lack\" - should be \"the lack\"",
+                    "D. \"Of self-confidence\" - should be \"the lack of self-confidence\""
+                ],
+                answerIndex: 0,
+                rationales: [
+                    "Correct! The phrase 'one of the' must be followed by a plural noun because you are selecting one from a group of many. It cannot be 'one of the reason' which is only one.",
+                    "Incorrect. 'why he is' is a correct noun clause serving as an adjective.",
+                    "Incorrect. 'His lack' correctly identifies whose lack of confidence is being discussed.",
+                    "Incorrect. 'Of self-confidence' correctly modifies 'lack'. Adding 'the' is unnecessary and awkward."
+                ]
+            },
+            {
+                topic: "Academic / Technical Reporting",
+                question: "Identify the necessary improvement in academic/technical reporting:\n\nIt says in the research report that children who were first taught in their mother tongue performed better in school and learned a second language much faster than those who were not first taught in the mother tongue.",
+                options: [
+                    "A. \"who were first taught\" - should be \"who were taught first\"",
+                    "B. \"performed better\" - should be \"perform better\"",
+                    "C. \"learned a second language much faster\" - should be \"learned a second language more faster\"",
+                    "D. \"It says in the the research report\" - should be \"The research report says\""
+                ],
+                answerIndex: 3,
+                rationales: [
+                    "Incorrect. 'who were first taught' is grammatically acceptable.",
+                    "Incorrect. The research took place in the past, so past tense 'performed' is correct.",
+                    "Incorrect. 'More faster' is a double comparative and grammatically incorrect.",
+                    "Correct! Academic writing favors directness. Never start your statement with the informal \"It says in the report...\" Simply say \"The research report says\" or \"The research report indicates...\""
+                ]
+            },
+            {
+                topic: "Research Interpretation",
+                question: "One research finding in a study Education graduates' performance in the Licensure Examination for Professional Teachers (LEPT) was this: There is no significant difference in the LEPT rating in the professional education of teacher education graduates and non-teacher education graduates. What does this mean?",
+                options: [
+                    "A. The performance of teacher education graduates and non-teacher education graduates in the professional education component of the LEPT is the same.",
+                    "B. Compared to the teacher education graduates, the non-teacher education graduates scored lower in the professional education part of LEPT.",
+                    "C. Compared to the non-teacher education graduates, the teacher education graduates scored lower in the professional education part of the LEPT.",
+                    "D. Both teacher education and non-teacher education graduates performed very well in the professional education component of the LEPT."
+                ],
+                answerIndex: 0,
+                rationales: [
+                    "Correct! In statistical terms, 'no significant difference' means that any variance in their scores is likely due to chance; their performance is statistically considered the same.",
+                    "Incorrect. This contradicts 'no significant difference'.",
+                    "Incorrect. This contradicts 'no significant difference'.",
+                    "Incorrect. 'No significant difference' only compares the two groups; it does not indicate whether the overall scores were 'very well' or very poor, just that they were similar."
+                ]
+            },
+            {
+                topic: "Research Terminology",
+                question: "Which statements do you find in the statement of the problem in a research?",
+                options: [
+                    "A. This study seeks answers to the following questions: 1) ...; 2) and 3)",
+                    "B. I intend to seek answers to the following questions: 1) ...; 2) and 3)",
+                    "C. The following questions: 1) ..., 2) ..., and 3) ... need to be answered by this research",
+                    "D. This study will certainly find answers to the following questions: 1) ..., 2).... and 3) ..."
+                ],
+                answerIndex: 0,
+                rationales: [
+                    "Correct! A research report makes use of formal language and third-person perspective.",
+                    "Incorrect. Research avoids first-person pronouns like 'I'.",
+                    "Incorrect. While third-person, it is phrased somewhat passively and less conventionally than A.",
+                    "Incorrect. 'Certainly find answers' is unscientific; research seeks answers, but guarantees cannot be made in the problem statement."
+                ]
+            },
+            {
+                topic: "Business Correspondence",
+                question: "Here are a heading and greeting of a letter of invitation to a resource speaker for seminar for teachers:\n\nJanuary 22, 2023\nDR. MA. TRINIDAD CARPIO\nPresident\nOur Lady of Lourdes College\n\nDear Ma'am,\n\nWhich needs to be corrected?",
+                options: [
+                    "A. The greeting should end with a colon not comma.",
+                    "B. The date should not be written.",
+                    "C. Write \"Dear Dr. Ma. Trinidad in the greeting in place of Ma'am.",
+                    "D. MA., the first name of the adresse must be Ma."
+                ],
+                answerIndex: 0,
+                rationales: [
+                    "Correct! The greeting (salutation) in a formal or business letter always ends with a colon (:), not a comma.",
+                    "Incorrect. A formal letter must always include the date.",
+                    "Incorrect. While 'Dear Dr. Carpio' would be better than 'Ma'am', the primary mechanical error listed in the options is the punctuation.",
+                    "Incorrect. All caps for the name in the inside address is an acceptable formatting style in block letters."
+                ]
+            },
+            {
+                topic: "Word Formation",
+                question: "The process of word formation of which words undergo changes in word class or grammatical classification like verbs to nouns, adjectives to nouns and others.",
+                options: [
+                    "A. prefix",
+                    "B. suffix",
+                    "C. borrowing",
+                    "D. conversion"
+                ],
+                answerIndex: 3,
+                rationales: [
+                    "Incorrect. Prefixing adds an affix to the front of a word, often changing meaning but not always class.",
+                    "Incorrect. Suffixing can change word class (e.g., happy -> happiness), but the term for the process described where the form doesn't change is conversion.",
+                    "Incorrect. Borrowing is taking a word from another language.",
+                    "Correct! Conversion (also called zero derivation) is done when a word's grammatical classification becomes different when used in a different context without changing its form (e.g., 'email' as a noun to 'email' as a verb)."
+                ]
+            },
+            {
+                topic: "Grammar / Pluralization",
+                question: "What is the plural form of the hyphenated compound word \"father-in-law\"?",
+                options: [
+                    "A. fathers-in-law",
+                    "B. father-ins-law",
+                    "C. father-in-laws",
+                    "D. fathers-in-laws"
+                ],
+                answerIndex: 0,
+                rationales: [
+                    "Correct! For hyphenated compound nouns, you inflect or add -s or -es to the principal noun, which in this case is 'father'.",
+                    "Incorrect. 'ins' is a preposition and cannot be pluralized in this context.",
+                    "Incorrect. The plural goes on the main noun, not the end of the phrase.",
+                    "Incorrect. This double pluralization is incorrect."
+                ]
+            },
+            {
+                topic: "Reading Skills",
+                question: "It refers to the strategies employed by readers to improve reading rate and reading comprehension.",
+                options: [
+                    "A. Reading method",
+                    "B. Reading phase",
+                    "C. Reading summation",
+                    "D. Reading technique"
+                ],
+                answerIndex: 3,
+                rationales: [
+                    "Incorrect. Method usually refers to a broader pedagogical approach to teaching reading.",
+                    "Incorrect. Phase refers to stages (pre-reading, during reading, post-reading).",
+                    "Incorrect. Summation is summarizing.",
+                    "Correct! Reading techniques (like skimming, scanning, SQ3R) are specific strategies employed by the reader to have a better grasp of the text or material read."
+                ]
+            },
+            {
+                topic: "Literary Criticism",
+                question: "This literary criticism questions and subverts common assumptions about sexuality and gender identity as revealed in the text.",
+                options: [
+                    "A. Deconstructionism",
+                    "B. Postmodernism",
+                    "C. Feminist/Feminism",
+                    "D. Queer"
+                ],
+                answerIndex: 3,
+                rationales: [
+                    "Incorrect. Deconstructionism focuses on textual instability and contradictions.",
+                    "Incorrect. Postmodernism focuses on meta-narratives, fragmentation, and irony.",
+                    "Incorrect. Feminism focuses specifically on women's roles, patriarchy, and gender inequality, rather than the broader spectrum of sexual identities.",
+                    "Correct! Queer theory specifically focuses on highlighting, questioning, and subverting traditional categories of sexuality and gender identity in the text."
+                ]
+            },
+            {
+                topic: "Literary Criticism",
+                question: "This refers to the criticism that asserts that the meaning of the text deals mainly with how the reader responds to what he/she reads.",
+                options: [
+                    "A. reader-response",
+                    "B. formalistic",
+                    "C. expressive",
+                    "D. psychological"
+                ],
+                answerIndex: 0,
+                rationales: [
+                    "Correct! Reader-response criticism argues that the meaning of the text is mainly based on the reader's interpretation and experience, rather than existing purely in the text itself.",
+                    "Incorrect. Formalism looks only at the text itself (form, structure, literary devices) independent of the reader.",
+                    "Incorrect. Expressive criticism focuses on the author and how the text expresses their inner thoughts and feelings.",
+                    "Incorrect. Psychological criticism analyzes characters or the author through a psychological lens."
+                ]
+            },
+            {
+                topic: "Paragraph Development",
+                question: "What type of paragraph is used on most editorial or opinion articles in newspaper?",
+                options: [
+                    "A. narrative",
+                    "B. descriptive",
+                    "C. persuasive",
+                    "D. expository"
+                ],
+                answerIndex: 2,
+                rationales: [
+                    "Incorrect. Narrative tells a story.",
+                    "Incorrect. Descriptive paints a picture with words.",
+                    "Correct! Persuasive (or argumentative) paragraphs are used in opinionated articles because they present reasons based on facts in order to convince the reader to agree with the writer's argument/side.",
+                    "Incorrect. Expository simply explains or informs objectively, without trying to convince."
+                ]
+            },
+            {
+                topic: "Paragraph Development",
+                question: "This element is achieved when all supporting sentences are organized in a manner understandable by the reader.",
+                options: [
+                    "A. unity",
+                    "B. order",
+                    "C. coherence",
+                    "D. completeness"
+                ],
+                answerIndex: 1, 
+                rationales: [
+                    "Incorrect. Unity is when all sentences relate to a single main idea.",
+                    "Correct! Order is achieved when text is presented in a logical sequence, such as chronological order, spatial order, or order of importance, making the organization understandable.",
+                    "Incorrect. Coherence refers to how smoothly sentences connect to one another via transitions.",
+                    "Incorrect. Completeness means enough detail is provided to fully support the main idea."
+                ]
+            },
+            {
+                topic: "Paragraph Development",
+                question: "When information, opinions or ideas are presented and are deliberately explained, the text is a/an",
+                options: [
+                    "A. narrative",
+                    "B. descriptive",
+                    "C. persuasive",
+                    "D. expository"
+                ],
+                answerIndex: 3,
+                rationales: [
+                    "Incorrect. Narratives tell stories.",
+                    "Incorrect. Descriptive texts describe sensory details.",
+                    "Incorrect. Persuasive texts aim to convince the reader to take a side.",
+                    "Correct! Expository text elaborates, explains, or exposes a topic to inform the reader clearly."
+                ]
+            },
+            {
+                topic: "Transitions / Coherence",
+                question: "The reading is supposed to discuss the history of the American Indian. _______ it elaborated on African slavery making the paragraph a bit off.",
+                options: [
+                    "A. For example",
+                    "B. Therefore",
+                    "C. However",
+                    "D. In addition"
+                ],
+                answerIndex: 2,
+                rationales: [
+                    "Incorrect. 'For example' introduces an illustration, not a contrast.",
+                    "Incorrect. 'Therefore' introduces a logical conclusion.",
+                    "Correct! These two sentences present opposing or contrasting ideas (what it was supposed to do vs. what it actually did), so \"However\" is the appropriate transitional word.",
+                    "Incorrect. 'In addition' adds similar information."
+                ]
+            },
+            {
+                topic: "Transitions",
+                question: "Which of the following groups consists of clue words that indicate cause and effect?",
+                options: [
+                    "A. next, after, then, first, last",
+                    "B. additionally, again, also and, or, not",
+                    "C. accordingly, as a result, and so",
+                    "D. after, afterwards, always, at length"
+                ],
+                answerIndex: 2,
+                rationales: [
+                    "Incorrect. These indicate chronological sequence or time.",
+                    "Incorrect. These indicate addition or continuation.",
+                    "Correct! These words (accordingly, as a result, and so) denote a cause and effect relationship, showing the consequence of an action.",
+                    "Incorrect. These mostly indicate time relationships."
+                ]
+            },
+            {
+                topic: "Communication Skills",
+                question: "Before presenting to the class, a student's hands shake, her voice wavers, and she avoids looking at her classmates, even though she knows the material well. Which barrier to communication is she experiencing?",
+                options: [
+                    "A. Semantic barrier, confusion over word meanings",
+                    "B. Selective perception, hearing only what is expected",
+                    "C. Communication apprehension, anxiety about public speaking",
+                    "D. Physical barrier, an obstacle in the environment"
+                ],
+                answerIndex: 2,
+                rationales: [
+                    "Incorrect. She knows the material, so she isn't struggling with word meanings.",
+                    "Incorrect. Selective perception describes biased listening by an audience, not speaker anxiety.",
+                    "Correct! Her physical symptoms and avoidance stem from anxiety about performing, which is common in communication apprehension (stage fright).",
+                    "Incorrect. Nothing in the physical setting (like a wall or loud noise) is blocking her message."
+                ]
+            },
+            {
+                topic: "Communication Skills",
+                question: "A sales team consistently reports only positive figures to their director and quietly leaves out declining regions, hoping to avoid a difficult conversation. What communication barrier does this represent?",
+                options: [
+                    "A. Decoding, interpreting a message through personal experience",
+                    "B. Filtering, softening bad news before it reaches a superior",
+                    "C. Channel noise, distortion introduced by the medium used",
+                    "D. Register mismatch, using a tone unsuited to the audience"
+                ],
+                answerIndex: 1,
+                rationales: [
+                    "Incorrect. Decoding concerns how a receiver processes a message, not how a sender alters it.",
+                    "Correct! The team is intentionally omitting data and softening unfavorable results before they reach the director, which is the definition of filtering.",
+                    "Incorrect. No physical or electronic medium is distorting the report; the omission is deliberate.",
+                    "Incorrect. Tone or register is not the issue; selective omission of facts is."
+                ]
+            },
+            {
+                topic: "Linguistics / Phonology",
+                question: "Which term describes the rhythmic pattern of English, in which stressed syllables tend to recur at roughly equal time intervals while unstressed syllables are compressed to fit between them?",
+                options: [
+                    "A. Stress-timed rhythm",
+                    "B. Syllable-timed rhythm",
+                    "C. Tonal rhythm",
+                    "D. Free-stress rhythm"
+                ],
+                answerIndex: 0,
+                rationales: [
+                    "Correct! English is a stress-timed language, so speakers compress or stretch unstressed syllables to keep the intervals between stressed syllables roughly even.",
+                    "Incorrect. Syllable-timed rhythm (equal timing per syllable regardless of stress) describes languages such as Spanish or French, not English.",
+                    "Incorrect. Tonal rhythm is not a recognized term for sentence-level timing (tones refer to pitch changes changing meaning, like in Mandarin).",
+                    "Incorrect. Free-stress refers to stress that can fall on different syllables in different words, but doesn't describe the sentence-level timing pattern."
+                ]
+            },
+            {
+                topic: "Linguistics / Phonology",
+                question: "Some speakers pronounce 'ask' as 'aks,' reversing the order of the final two consonant sounds. Which phonological process does this illustrate?",
+                options: [
+                    "A. Elision",
+                    "B. Assimilation",
+                    "C. Metathesis",
+                    "D. Epenthesis"
+                ],
+                answerIndex: 2,
+                rationales: [
+                    "Incorrect. Elision would require one of the sounds to be dropped (e.g., 'as') rather than reordered.",
+                    "Incorrect. Assimilation would require one sound to take on a feature of its neighbor (e.g., an 'n' sounding like an 'm' before a 'p').",
+                    "Correct! Metathesis is the transposition or swapping of two sounds within a word, which is exactly what happens when /sk/ becomes /ks/.",
+                    "Incorrect. Epenthesis would require a new sound to be added (e.g., adding an 'r' sound to 'wash'), not reversing existing ones."
+                ]
+            },
+            {
+                topic: "Types of Speeches",
+                question: "Verbatim reading of text, poetry reading in an English class, SONA belong to what type of speech?",
+                options: [
+                    "A. Impromptu",
+                    "B. Extemporaneous",
+                    "C. Memorized",
+                    "D. Manuscript"
+                ],
+                answerIndex: 3,
+                rationales: [
+                    "Incorrect. Impromptu is speaking without preparation.",
+                    "Incorrect. Extemporaneous is speaking from an outline or notes, not a full verbatim script.",
+                    "Incorrect. Memorized means reciting entirely from memory without notes.",
+                    "Correct! Manuscript speech is characterized by having an actual, complete copy of the text to be read verbatim to the audience."
+                ]
+            },
+            {
+                topic: "Communicative Strategies",
+                question: "What is termination as one type of communicative strategy?",
+                options: [
+                    "A. This is used when a communicator wishes to change the topic to another",
+                    "B. This is used in avoiding topic shift and interruptions when the conversation is still going on",
+                    "C. This happens when both the speaker and the receiver are given the opportunity to speak and listen",
+                    "D. Used when the speaker initiates or hints at the ending of the conversation through verbal and non-verbal cues"
+                ],
+                answerIndex: 3,
+                rationales: [
+                    "Incorrect. This describes Topic Shifting.",
+                    "Incorrect. This describes Topic Control.",
+                    "Incorrect. This describes Turn-taking.",
+                    "Correct! Termination is used when the speaker initiates or hints at the ending of the conversation. Example: \"That was a nice talk. Thank you, see you next time,\" which signals the end."
+                ]
+            },
+            {
+                topic: "Communicative Competence",
+                question: "This communicative competence refers to having awareness on social rules and language and nonverbal behaviors.",
+                options: [
+                    "A. Linguistic",
+                    "B. Discourse",
+                    "C. Socio-linguistic",
+                    "D. Strategic"
+                ],
+                answerIndex: 2,
+                rationales: [
+                    "Incorrect. Linguistic competence focuses on grammar, vocabulary, and syntax.",
+                    "Incorrect. Discourse competence focuses on organizing sentences into a cohesive whole (like an essay or speech).",
+                    "Correct! Socio-linguistic competence involves understanding the social context, cultural references, appropriateness, and nonverbal cues of communication.",
+                    "Incorrect. Strategic competence involves strategies to repair communication breakdowns (like paraphrasing or using gestures when you forget a word)."
+                ]
+            },
+            {
+                topic: "Grammar Points",
+                question: "You will be serve on a first come, first serve basis. Which is a CORRECT version of this statement?",
+                options: [
+                    "A. You will be served on first come, first served basis.",
+                    "B. You will be served on a first come, first serve basis.",
+                    "C. You will be served on a first come, first served basis.",
+                    "D. You will serve on a first come, first serve basis."
+                ],
+                answerIndex: 2, 
+                rationales: [
+                    "Incorrect. It is missing the article 'a' before 'first come'.",
+                    "Incorrect. The second part should also be past tense/participle 'served'.",
+                    "Correct! Both instances should be \"served.\" \"will be\" is always followed by the past participle form. Furthermore, the correct idiom is 'first come, first served' (the first to arrive is the first to *be* served).",
+                    "Incorrect. 'You will serve' changes the meaning entirely from receiving service to providing it."
+                ]
+            },
+            {
+                topic: "Grammar Points",
+                question: "It was a breathe of fresh air to meet someone who spoke candidly on artificial intelligence. Where lies the error of the sentence?",
+                options: [
+                    "A. \"breathe\" should be \"breath\"",
+                    "B. \"breathe\" should be \"breathed\"",
+                    "C. Replace \"a breathe\" with \"breathes\"",
+                    "D. No error in the sentence"
+                ],
+                answerIndex: 0,
+                rationales: [
+                    "Correct! The noun form is \"breath\" (a breath of fresh air). \"Breathe\" is the verb form.",
+                    "Incorrect. 'Breathed' is the past tense verb, which doesn't fit after the article 'a'.",
+                    "Incorrect. 'Breathes' is a present tense verb or plural noun (incorrect spelling), neither of which fits here.",
+                    "Incorrect. There is a spelling/part-of-speech error in the sentence."
+                ]
+            },
+            {
+                topic: "Literary Criticism",
+                question: "\"In another life, I'll reach for her hand, and no one will wonder, if we're friends or something more, In another life, I'll kiss her in the streets, To our favorite song, and no one will look at us, Like we're doing something wrong\"\n\nRead the text above then answer the question, \"What literary criticism can be best used to interpret this poem?\"",
+                options: [
+                    "A. Deconstructionism",
+                    "B. Postmodernism",
+                    "C. Formalism",
+                    "D. Queer"
+                ],
+                answerIndex: 3,
+                rationales: [
+                    "Incorrect. While you could deconstruct it, there is a more prominent and specific theme present.",
+                    "Incorrect. The text does not heavily rely on meta-narrative or fragmentation typical of postmodernism.",
+                    "Incorrect. Formalism would ignore the societal implications mentioned in the poem.",
+                    "Correct! Queer theory is best here. As revealed in the line \"and no one will look at us, like we're doing something wrong,\" it hints at questioning and dealing with societal norms and judgments regarding same-sex relationships/identities."
+                ]
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let userAnswers = new Array(questionsData.length).fill(null);
+        let isNavigatorVisible = false;
+
+        const dom = {
+            header: document.querySelector('header'),
+            footer: document.getElementById('main-footer'),
+            dashboard: document.getElementById('dashboard'),
+            quizContainer: document.getElementById('quiz-container'),
+            resultsScreen: document.getElementById('results-screen'),
+            questionCounter: document.getElementById('question-counter'),
+            progressBar: document.getElementById('progress-bar'),
+            questionNavigator: document.getElementById('question-navigator'),
+            layoutWrapper: document.getElementById('two-col-layout'),
+            questionCol: document.getElementById('question-col'),
+            rationaleCol: document.getElementById('rationale-col'),
+            topicTag: document.getElementById('topic-tag'),
+            questionText: document.getElementById('question-text'),
+            optionsContainer: document.getElementById('options-container'),
+            rationaleContainer: document.getElementById('rationale-container'),
+            rationaleTitle: document.getElementById('rationale-title'),
+            rationaleText: document.getElementById('rationale-text'),
+            rationaleBgIcon: document.getElementById('rationale-bg-icon'),
+            prevBtn: document.getElementById('prev-btn'),
+            nextBtn: document.getElementById('next-btn'),
+            nextBtnText: document.getElementById('next-btn-text'),
+            finishBtn: document.getElementById('finish-btn'),
+            finalScore: document.getElementById('final-score'),
+            resultMessage: document.getElementById('result-message'),
+            scoreCircle: document.getElementById('score-circle'),
+            toggleNavBtn: document.getElementById('toggle-nav-btn')
+        };
+
+        function startQuiz() {
+            dom.header.classList.add('hidden');
+            dom.footer.classList.add('hidden');
+            
+            dom.dashboard.classList.add('hidden');
+            dom.quizContainer.classList.remove('hidden');
+            dom.quizContainer.classList.add('flex');
+            
+            isNavigatorVisible = false;
+            dom.questionNavigator.classList.add('hidden');
+            
+            loadQuestion();
+        }
+
+        function toggleNavigator() {
+            isNavigatorVisible = !isNavigatorVisible;
+            if (isNavigatorVisible) {
+                dom.questionNavigator.classList.remove('hidden');
+                dom.questionNavigator.classList.add('flex');
+                dom.toggleNavBtn.classList.add('bg-gray-200');
+                dom.toggleNavBtn.innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>';
+            } else {
+                dom.questionNavigator.classList.add('hidden');
+                dom.questionNavigator.classList.remove('flex');
+                dom.toggleNavBtn.classList.remove('bg-gray-200');
+                dom.toggleNavBtn.innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>';
+            }
+        }
+
+        function renderNavigator() {
+            if (!dom.questionNavigator) return;
+            dom.questionNavigator.innerHTML = '';
+            
+            questionsData.forEach((_, index) => {
+                const btn = document.createElement('button');
+                btn.textContent = index + 1;
+                btn.className = `w-10 h-10 rounded-full font-bold text-sm flex-shrink-0 flex items-center justify-center transition-all border-2 focus:outline-none `;
+                
+                if (index === currentQuestionIndex) {
+                    btn.className += `border-[#1d3557] bg-[#1d3557] text-white shadow-md transform scale-110 `;
+                } else if (userAnswers[index] !== null) {
+                    const isCorrect = userAnswers[index] === questionsData[index].answerIndex;
+                    if (isCorrect) {
+                        btn.className += `border-[#2a9d8f] bg-[#e9f5f3] text-[#1a635a] hover:bg-[#c9e8e3] `;
+                    } else {
+                        btn.className += `border-[#e63946] bg-[#fdf0f1] text-[#90232c] hover:bg-[#fad3d7] `;
+                    }
+                } else {
+                    btn.className += `border-gray-300 bg-white text-gray-500 hover:border-[#457b9d] hover:text-[#457b9d] `;
+                }
+                
+                btn.onclick = () => {
+                    currentQuestionIndex = index;
+                    if(window.innerWidth < 1024 && isNavigatorVisible) {
+                        toggleNavigator();
+                    }
+                    loadQuestion();
+                };
+                
+                dom.questionNavigator.appendChild(btn);
+            });
+        }
+
+        function updateLayoutState(hasAnswered) {
+            // Animates the center-to-side shift
+            if (hasAnswered) {
+                // Expand layout horizontally
+                dom.layoutWrapper.classList.remove('max-w-3xl');
+                dom.layoutWrapper.classList.add('max-w-7xl', 'gap-4', 'lg:gap-8');
+                
+                // Shrink question column to 50%
+                dom.questionCol.classList.remove('lg:w-full');
+                dom.questionCol.classList.add('lg:w-1/2');
+                
+                // Expand and show rationale column
+                dom.rationaleCol.classList.remove('max-h-0', 'lg:max-w-0', 'opacity-0');
+                dom.rationaleCol.classList.add('max-h-[1500px]', 'lg:max-w-[50%]', 'opacity-100');
+            } else {
+                // Collapse to center
+                dom.layoutWrapper.classList.add('max-w-3xl');
+                dom.layoutWrapper.classList.remove('max-w-7xl', 'gap-4', 'lg:gap-8');
+                
+                // Expand question column to 100%
+                dom.questionCol.classList.add('lg:w-full');
+                dom.questionCol.classList.remove('lg:w-1/2');
+                
+                // Hide and shrink rationale column
+                dom.rationaleCol.classList.add('max-h-0', 'lg:max-w-0', 'opacity-0');
+                dom.rationaleCol.classList.remove('max-h-[1500px]', 'lg:max-w-[50%]', 'opacity-100');
+            }
+        }
+
+        function loadQuestion() {
+            const data = questionsData[currentQuestionIndex];
+            const hasAnswered = userAnswers[currentQuestionIndex] !== null;
+
+            dom.questionCounter.textContent = `Question ${currentQuestionIndex + 1} of ${questionsData.length}`;
+            const progress = ((currentQuestionIndex + 1) / questionsData.length) * 100;
+            dom.progressBar.style.width = `${progress}%`;
+
+            renderNavigator();
+            dom.topicTag.textContent = data.topic;
+            dom.questionText.textContent = data.question;
+
+            // Trigger sideways slide effect based on state
+            updateLayoutState(hasAnswered);
+
+            // Render options
+            dom.optionsContainer.innerHTML = '';
+            data.options.forEach((optionText, index) => {
+                const btn = document.createElement('button');
+                btn.className = `option-btn w-full text-left p-3 md:p-4 text-sm md:text-base font-semibold flex items-start min-h-[60px]`;
+                
+                const spanLabel = document.createElement('span');
+                spanLabel.className = "inline-block w-8 font-bold opacity-70 shrink-0 mt-0.5";
+                spanLabel.textContent = optionText.substring(0,2);
+                
+                const spanText = document.createElement('span');
+                spanText.className = "mt-0.5";
+                spanText.textContent = optionText.substring(2).trim();
+
+                btn.appendChild(spanLabel);
+                btn.appendChild(spanText);
+
+                btn.onclick = () => selectOption(index);
+                
+                if (hasAnswered && index === userAnswers[currentQuestionIndex]) {
+                    if (index === data.answerIndex) {
+                        btn.classList.add('correct');
+                        const icon = document.createElement('span');
+                        icon.innerHTML = `<svg class="w-6 h-6 text-[#2a9d8f] ml-auto shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>`;
+                        btn.appendChild(icon);
+                    } else {
+                        btn.classList.add('incorrect');
+                        const icon = document.createElement('span');
+                        icon.innerHTML = `<svg class="w-6 h-6 text-[#e63946] ml-auto shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>`;
+                        btn.appendChild(icon);
+                    }
+                }
+
+                dom.optionsContainer.appendChild(btn);
+            });
+
+            if (hasAnswered) {
+                const selectedIdx = userAnswers[currentQuestionIndex];
+                const isCorrect = selectedIdx === data.answerIndex;
+                showRationale(data.rationales[selectedIdx], isCorrect);
+                if (dom.nextBtnText) dom.nextBtnText.textContent = "Next";
+            } else {
+                if (dom.nextBtnText) dom.nextBtnText.textContent = "Skip";
+            }
+
+            updateNavButtons();
+        }
+
+        function selectOption(selectedIndex) {
+            userAnswers[currentQuestionIndex] = selectedIndex;
+            loadQuestion(); 
+        }
+
+        function showRationale(text, isCorrect) {
+            if(isCorrect) {
+                dom.rationaleContainer.className = 'card h-full p-6 md:p-8 border-l-8 border-[#2a9d8f] bg-[#f1faee] relative flex flex-col transition-colors duration-300';
+                dom.rationaleTitle.innerHTML = `<svg class="w-8 h-8 text-[#2a9d8f]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> <span class="text-[#1a635a]">Correct!</span>`;
+                dom.rationaleBgIcon.innerHTML = `<svg class="w-24 h-24 text-[#2a9d8f]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>`;
+            } else {
+                dom.rationaleContainer.className = 'card h-full p-6 md:p-8 border-l-8 border-[#e63946] bg-[#fdf0f1] relative flex flex-col transition-colors duration-300';
+                dom.rationaleTitle.innerHTML = `<svg class="w-8 h-8 text-[#e63946]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> <span class="text-[#90232c]">Incorrect</span>`;
+                dom.rationaleBgIcon.innerHTML = `<svg class="w-24 h-24 text-[#e63946]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path></svg>`;
+            }
+            dom.rationaleText.innerHTML = text.replace(/(?:\r\n|\r|\n)/g, '<br>');
+        }
+
+        function goHome() {
+            dom.quizContainer.classList.add('hidden');
+            dom.quizContainer.classList.remove('flex');
+            dom.resultsScreen.classList.add('hidden');
+            
+            dom.dashboard.classList.remove('hidden');
+            dom.header.classList.remove('hidden');
+            dom.footer.classList.remove('hidden');
+            
+            // Rename button if user has existing progress
+            const hasProgress = userAnswers.some(ans => ans !== null);
+            const startBtn = document.getElementById('start-btn');
+            if(startBtn) {
+                startBtn.textContent = hasProgress ? "Resume Interactive Review" : "Start Interactive Review";
+            }
+        }
+
+        function updateNavButtons() {
+            dom.prevBtn.classList.toggle('hidden', currentQuestionIndex === 0);
+            
+            if (currentQuestionIndex < questionsData.length - 1) {
+                dom.nextBtn.classList.remove('hidden');
+                dom.finishBtn.classList.add('hidden');
+            } else {
+                dom.nextBtn.classList.add('hidden');
+                dom.finishBtn.classList.remove('hidden');
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < questionsData.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion();
+            }
+        }
+
+        function showResults() {
+            dom.quizContainer.classList.add('hidden');
+            dom.quizContainer.classList.remove('flex');
+            dom.resultsScreen.classList.remove('hidden');
+            dom.header.classList.remove('hidden');
+            dom.footer.classList.remove('hidden');
+            
+            score = 0;
+            userAnswers.forEach((ans, index) => {
+                if (ans === questionsData[index].answerIndex) {
+                    score++;
+                }
+            });
+
+            dom.finalScore.textContent = `${score}/${questionsData.length}`;
+            
+            const percentage = (score / questionsData.length);
+            const dashoffset = 283 - (283 * percentage); 
+            
+            setTimeout(() => {
+                dom.scoreCircle.style.strokeDashoffset = dashoffset;
+            }, 100);
+
+            let message = "";
+            let color = "";
+            if (percentage >= 0.9) { message = "Excellent work! You are highly proficient."; color = "#2a9d8f"; }
+            else if (percentage >= 0.75) { message = "Great job! You have a solid understanding."; color = "#457b9d"; }
+            else if (percentage >= 0.5) { message = "Good effort. Reviewing the rationales will help you improve."; color = "#e9c46a"; }
+            else { message = "Keep studying! Focus on the topics you missed."; color = "#e63946"; }
+            
+            dom.resultMessage.textContent = message;
+            dom.resultMessage.style.color = color;
+            dom.scoreCircle.style.stroke = color;
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            userAnswers = new Array(questionsData.length).fill(null);
+            dom.scoreCircle.style.strokeDashoffset = 283; 
+            
+            dom.resultsScreen.classList.add('hidden');
+            startQuiz();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (!dom.dashboard.classList.contains('hidden')) {
+                if (e.key === 'Enter') startQuiz();
+                return;
+            }
+
+            if (!dom.resultsScreen.classList.contains('hidden')) {
+                if (e.key === 'Enter') restartQuiz();
+                return;
+            }
+
+            if (!dom.quizContainer.classList.contains('hidden')) {
+                if (e.key === 'ArrowRight') {
+                    nextQuestion();
+                } else if (e.key === 'ArrowLeft') {
+                    prevQuestion();
+                } else if (e.key === 'Enter') {
+                    if (currentQuestionIndex < questionsData.length - 1) {
+                        nextQuestion();
+                    } else {
+                        showResults();
+                    }
+                } else if (['1', '2', '3', '4'].includes(e.key)) {
+                    const optionIndex = parseInt(e.key) - 1;
+                    const currentData = questionsData[currentQuestionIndex];
+                    if (currentData && optionIndex < currentData.options.length) {
+                        selectOption(optionIndex);
+                    }
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
